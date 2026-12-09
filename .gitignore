@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+.DS_Store
+.vscode/
+.idea/
+# copied from node_modules by app/scripts/copy-engine.mjs
+app/public/engine/
+# local HTTPS certs (docs/DEV.md)
+*.pem
+# Python (pipeline/)
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#262421" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>Chess Trainer</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <button data-view="board">Board</button>
+        <button data-view="games">My games</button>
+        <button data-view="profiles">Profiles</button>
+      </nav>
+      <span class="who"><span id="active-profile"></span> <span id="offline-badge" hidden title="App cached: works offline">● offline</span></span>
+    </header>
+
+    <main>
+      <!-- BOARD -->
+      <section id="view-board" class="view">
+        <div class="board-wrap">
+          <div id="eval" hidden><div id="eval-fill"></div></div>
+          <div id="board" class="cg-wrap"></div>
+        </div>
+        <div class="side">
+          <div class="row">
+            <button id="btn-first" title="Start (Home)">⏮</button>
+            <button id="btn-prev" title="Back (←)">◀</button>
+            <button id="btn-next" title="Forward (→)">▶</button>
+            <button id="btn-last" title="End (End)">⏭</button>
+            <button id="btn-undo">Undo</button>
+            <button id="btn-flip">Flip</button>
+            <button id="btn-new">New</button>
+          </div>
+          <div class="row">
+            <select id="mode">
+              <option value="free">Play both sides</option>
+              <option value="analysis">Analysis</option>
+              <option value="play">Play vs Stockfish</option>
+            </select>
+            <span id="level-row" hidden>
+              <select id="level"></select>
+              <select id="player-color">
+                <option value="white">I play White</option>
+                <option value="black">I play Black</option>
+              </select>
+            </span>
+          </div>
+          <div id="status"></div>
+          <div id="engine-line" hidden></div>
+          <div id="game-header"></div>
+          <div id="moves"></div>
+          <details>
+            <summary>Import / export (FEN or PGN)</summary>
+            <textarea id="import-text" rows="5" placeholder="Paste a FEN or a PGN here"></textarea>
+            <div class="row">
+              <button id="btn-load">Load</button>
+              <button id="btn-copy-pgn">Copy PGN</button>
+              <button id="btn-download-pgn">Download PGN</button>
+            </div>
+            <div id="import-msg"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- MY GAMES -->
+      <section id="view-games" class="view">
+        <div class="row">
+          <select id="filter-tc">
+            <option value="all">All time controls</option>
+            <option value="bullet">Bullet</option>
+            <option value="blitz">Blitz</option>
+            <option value="rapid">Rapid</option>
+            <option value="daily">Daily</option>
+          </select>
+          <select id="filter-result">
+            <option value="all">All results</option>
+            <option value="win">Wins</option>
+            <option value="loss">Losses</option>
+            <option value="draw">Draws</option>
+          </select>
+        </div>
+        <p id="games-summary"></p>
+        <ul id="games-list"></ul>
+        <button id="btn-more" hidden>Show more</button>
+      </section>
+
+      <!-- PROFILES -->
+      <section id="view-profiles" class="view">
+        <form id="add-profile" class="row">
+          <input id="new-username" placeholder="Chess.com username" autocapitalize="off" autocomplete="off" spellcheck="false" />
+          <button type="submit">Add &amp; sync</button>
+        </form>
+        <p id="sync-log" class="meta">Sync needs a network connection. Everything else works offline.</p>
+        <ul id="profiles-list"></ul>
+      </section>
+    </main>
+
+    <dialog id="promo">
+      <p>Promote to:</p>
+      <button value="q">♛ Queen</button><button value="r">♜ Rook</button><button value="b">♝ Bishop</button><button value="n">♞ Knight</button>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
