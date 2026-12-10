@@ -8,6 +8,8 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+/* Author rules like .row { display: flex } would otherwise beat the hidden attribute. */
+[hidden] { display: none !important; }
 body {
   margin: 0;
   background: var(--bg);
@@ -43,7 +45,7 @@ textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 13px; }
 .meta { color: var(--muted); font-size: 13px; }
 
 /* Board screen: board + side panel side by side on wide screens, stacked on phones. */
-#view-board.active { display: flex; gap: 12px; flex-wrap: wrap; }
+#view-board.active { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
 .board-wrap { display: flex; gap: 4px; width: min(100%, 560px, calc(100vh - 80px)); }
 #board { flex: 1; aspect-ratio: 1; }
 #eval {
@@ -113,3 +115,64 @@ body.syncing #add-profile button, body.syncing .profile button { opacity: 0.5; p
   nav button { padding: 5px 8px; }
   main { padding: 6px; }
 }
+
+/* Play mode */
+#opponent { max-width: 100%; }
+#clocks { display: flex; gap: 8px; margin: 6px 0; }
+.clock {
+  flex: 1;
+  font: 600 22px/1.2 ui-monospace, monospace;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--muted);
+}
+.clock.running { background: #f0f0f0; color: #000; }
+.clock.running.low { background: var(--loss); color: #fff; }
+#play-note { background: #3b3a2a; padding: 8px; border-radius: 4px; margin: 6px 0; }
+#moves .mv.inaccuracy { color: #e6c25c; }
+#moves .mv.mistake { color: #e69f00; }
+#moves .mv.blunder { color: #ff6b6b; }
+#moves .mv.current { color: #000; }
+
+/* Review panel + charts */
+#opening { margin: 4px 0; }
+#review-panel { margin-top: 10px; }
+#review-summary { font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; margin: 4px 0; }
+.fig { position: relative; margin: 8px 0; }
+.fig figcaption { font-size: 13px; color: var(--text); margin-bottom: 2px; }
+.chart { width: 100%; height: auto; display: block; background: var(--panel); border-radius: 4px; cursor: crosshair; touch-action: pan-y; }
+.eval-area { fill: #d9d6d1; }
+.eval-line { fill: none; stroke: #f0f0f0; stroke-width: 2; }
+.midline { stroke: #77736d; stroke-width: 1; stroke-dasharray: 3 3; }
+.cursor { stroke: var(--accent); stroke-width: 2; }
+.hair { stroke: #bbb; stroke-width: 1; }
+.mark { stroke: var(--panel); stroke-width: 2; }
+.mark.inaccuracy { fill: #e6c25c; }
+.mark.mistake { fill: #e69f00; }
+.mark.blunder { fill: #ff6b6b; }
+.clock-line { fill: none; stroke-width: 2; }
+.clock-line.s1 { stroke: #338ced; }
+.clock-line.s2 { stroke: #e76624; }
+.end-label { fill: var(--text); font-size: 12px; }
+.axis-label { fill: var(--muted); font-size: 11px; }
+.legend { display: flex; gap: 12px; font-size: 12px; color: var(--text); margin: 2px 0 4px; }
+.legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.sw.s1 { background: #338ced; }
+.sw.s2 { background: #e76624; }
+.tip {
+  position: absolute;
+  top: 18px;
+  pointer-events: none;
+  background: #111;
+  color: var(--text);
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Drill */
+#view-drill.active { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+#drill-board { flex: 1; aspect-ratio: 1; }
+#drill-feedback { font-weight: 600; }

@@ -1,5 +1,7 @@
 // "My games": stored games of the active profile, filterable, tap to open on the board.
-import { db } from './db';
+import { db, type ReviewRecord } from './db';
+import type { BoardScreen } from './board';
+import { reviewGame } from './review-view';
 import { formatTimeControl, type GameRecord } from './pgn';
 
 const PAGE = 100;
@@ -7,12 +9,17 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 
 export class GamesView {
   private all: GameRecord[] = [];
+  private reviews = new Map<string, ReviewRecord>();
   private shownCount = PAGE;
+  private stopBatch = false;
 
   constructor(
     private getProfile: () => string | null,
     private openGame: (g: GameRecord) => void,
+    private board: BoardScreen,
   ) {
+    $('btn-batch-review').onclick = () => this.batchReview(5);
+    $('btn-batch-stop').onclick = () => (this.stopBatch = true);
     $('filter-tc').onchange = () => this.render(true);
     $('filter-result').onchange = () => this.render(true);
     $('btn-more').onclick = () => {
@@ -25,7 +32,36 @@ export class GamesView {
   async refresh() {
     const p = this.getProfile();
     this.all = p ? await db.gamesFor(p) : [];
+    this.reviews = new Map((p ? await db.reviews.where('profile').equals(p).toArray() : []).map((r) => [r.url, r]));
     this.render(true);
+  }
+
+  /** Review the newest games that have not been reviewed yet, one after another. */
+  private async batchReview(count: number) {
+    const p = this.getProfile();
+    if (!p) return;
+    const todo = this.all.filter((g) => !this.reviews.has(g.url)).slice(0, count);
+    if (!todo.length) {
+      $('batch-progress').textContent = 'All games are already reviewed.';
+      return;
+    }
+    this.stopBatch = false;
+    $<HTMLButtonElement>('btn-batch-review').disabled = true;
+    $('btn-batch-stop').hidden = false;
+    this.board.releaseEngine();
+    let puzzles = 0;
+    for (const [i, g] of todo.entries()) {
+      const res = await reviewGame(g.pgn, { profile: p, color: g.color, source: gameSource(g), url: g.url }, this.board.engineInstance(), {
+        onProgress: (d, t) => ($('batch-progress').textContent = `Game ${i + 1}/${todo.length}: position ${d}/${t}…`),
+        cancelled: () => this.stopBatch,
+      });
+      if (!res) break;
+      puzzles += res.newPuzzles;
+    }
+    $<HTMLButtonElement>('btn-batch-review').disabled = false;
+    $('btn-batch-stop').hidden = true;
+    $('batch-progress').textContent = `${this.stopBatch ? 'Stopped' : 'Done'}. ${puzzles} new drill puzzle${puzzles === 1 ? '' : 's'}.`;
+    await this.refresh();
   }
 
   private render(resetPaging: boolean) {
@@ -52,11 +88,22 @@ export class GamesView {
         <span class="meta">${formatTimeControl(g.timeControl)} · ${date} · ${g.resultCode}</span>`;
       // Usernames go in via textContent, never innerHTML.
       li.querySelector('.opp')!.textContent = `${g.myRating} vs ${g.opponent} (${g.opponentRating})`;
+      const rv = this.reviews.get(g.url);
+      if (rv) {
+        const c = rv.counts;
+        li.querySelector('.meta')!.append(
+          ` · reviewed: ${rv.accuracy?.toFixed(0) ?? '–'}% accuracy, ${c.mistake} ?, ${c.blunder} ??` + (rv.opening ? ` · ${rv.opening}` : ''),
+        );
+      }
       li.onclick = () => this.openGame(g);
       ul.append(li);
     }
     $('btn-more').hidden = list.length <= this.shownCount;
   }
+}
+
+export function gameSource(g: GameRecord): string {
+  return `vs ${g.opponent} · ${new Date(g.endTime).toLocaleDateString()}`;
 }
 
 function summarise(list: GameRecord[]): string {

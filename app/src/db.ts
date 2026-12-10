@@ -24,11 +24,54 @@ export interface StatsSnapshot {
   raw: Record<string, unknown>;
 }
 
+/** Cached engine evaluation of one position (key = FEN without move counters). */
+export interface EvalRecord {
+  fen: string;
+  depth: number;
+  cp?: number; // White's point of view
+  mate?: number; // White's point of view; 0 = the side to move is checkmated
+  best?: string; // best move, UCI
+  pv?: string[]; // principal variation, UCI (first few moves)
+}
+
+/** Summary of a reviewed game, so "My games" can show it without re-analysing. */
+export interface ReviewRecord {
+  profile: string;
+  url: string; // game key (Chess.com URL, or "local:<hash>" for games played here)
+  reviewedAt: number;
+  accuracy?: number; // the profile owner's accuracy, 0..100
+  opening?: string;
+  counts: { inaccuracy: number; mistake: number; blunder: number };
+}
+
+/** A position from one of your games where you went wrong: a spaced-repetition puzzle. */
+export interface Puzzle {
+  id: string; // `${profile}|${url}|${ply}`
+  profile: string;
+  url: string;
+  ply: number; // the mistake was move number `ply` of the game (1-based half-moves)
+  fen: string; // position before the mistake, you to move
+  best: string; // engine best move, UCI
+  bestLine: string[]; // SAN, starting with the best move
+  played: string; // what you played (SAN)
+  label: 'mistake' | 'blunder';
+  winBefore: number; // your win% before the move (0..100)
+  source: string; // "vs Opponent · 2026-11-03"
+  box: number; // Leitner box: 0 = new/relearn ... 6 = well known
+  due: number; // ms epoch
+  lastSeen?: number;
+  attempts: number;
+  correct: number;
+}
+
 export class AppDB extends Dexie {
   profiles!: Table<Profile, string>;
   games!: Table<GameRecord, [string, string]>;
   archives!: Table<ArchiveMonth, [string, string]>;
   stats!: Table<StatsSnapshot, string>;
+  evals!: Table<EvalRecord, string>;
+  reviews!: Table<ReviewRecord, [string, string]>;
+  puzzles!: Table<Puzzle, string>;
 
   constructor(name = 'chess-trainer') {
     super(name);
@@ -41,12 +84,20 @@ export class AppDB extends Dexie {
       archives: '[profile+month], profile',
       stats: 'profile',
     });
+    // Phase 1: review + drills. New tables only, so no upgrade function is needed.
+    this.version(2).stores({
+      evals: 'fen',
+      reviews: '[profile+url], profile',
+      puzzles: 'id, profile, [profile+due]',
+    });
   }
 
   /** Delete a profile and everything stored under it. */
   async deleteProfile(username: string): Promise<void> {
-    await this.transaction('rw', [this.profiles, this.games, this.archives, this.stats], async () => {
+    await this.transaction('rw', [this.profiles, this.games, this.archives, this.stats, this.reviews, this.puzzles], async () => {
       await this.games.where('profile').equals(username).delete();
+      await this.reviews.where('profile').equals(username).delete();
+      await this.puzzles.where('profile').equals(username).delete();
       await this.archives.where('profile').equals(username).delete();
       await this.stats.delete(username);
       await this.profiles.delete(username);

@@ -16,6 +16,14 @@ nvm install 22
 | `npm run build` | type-check + production build into `app/dist/` (includes the service worker) |
 | `npm run preview` | serve `app/dist/` at http://localhost:4173 — use this to test PWA/offline behaviour |
 
+Generated data that is committed (you only rerun these to change it):
+- `app/public/openings.json`: `node scripts/build-openings.mjs` (downloads the Lichess
+  chess-openings TSVs, CC0).
+- `app/public/maia/*.bin`, `app/src/maia-policy.json`, `app/test/maia-vector.json`:
+  `python pipeline/maia_export.py [ratings...]` from the repo root (needs Python 3 + numpy). See `pipeline/README.md`.
+
+The offline precache is about 6 MB: Stockfish lite ~1.8 MB, three Maia models ~1.2 MB each, the rest small.
+
 `npm run dev` / `build` first copy the Stockfish engine from `node_modules/stockfish/bin/` into
 `app/public/engine/` (git-ignored) via `scripts/copy-engine.mjs`.
 
@@ -23,7 +31,7 @@ nvm install 22
 1. `npm run build && npm run preview`, open http://localhost:4173 in Chrome.
 2. Wait for the green "● offline" badge in the top right (service worker has cached everything).
 3. DevTools → Network → set throttling to "Offline" (or DevTools → Application → Service workers → Offline), reload.
-   Board, analysis, play-vs-Stockfish and My games all work; only Sync fails (with a message).
+   Board, analysis, bots (Maia and Stockfish), review, drill and My games all work; only Sync fails (with a message).
 4. To reset: DevTools → Application → Storage → "Clear site data" (this also deletes your synced games).
 
 ## Testing on your Android phone
@@ -94,4 +102,4 @@ to set Vite's `base` option to the sub-path; the engine path already respects `b
 - Analysis depth: 18 on desktop, 14 on phones (`ANALYSIS_DEPTH` in `app/src/engine.ts`, based on user agent).
 - Play-vs-Stockfish levels are in `LEVELS` in `app/src/engine.ts`. Stockfish can't play
   convincingly below ~1000 even at Skill Level 0, so levels 1–2 also play a random legal move
-  30% / 10% of the time. These strengths are rough guesses, not calibrated; Phase 2 replaces them with Maia.
+  30% / 10% of the time. These strengths are rough guesses, not calibrated. The Maia bots (`app/src/bots.ts`) are the more human-like option.

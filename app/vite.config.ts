@@ -17,8 +17,8 @@ export default defineConfig({
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: {
-        // Precache the app shell AND the Stockfish engine (js + ~1.8 MB wasm).
-        globPatterns: ['**/*.{js,css,html,svg,wasm,txt}'],
+        // Precache the app shell, Stockfish (~1.8 MB wasm), Maia models (3 x 1.2 MB) and openings.
+        globPatterns: ['**/*.{js,css,html,svg,wasm,txt,json,bin}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // Chess.com API calls are cross-origin and are not cached: sync is online-only by design.
       },

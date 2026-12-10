@@ -12,6 +12,7 @@
       <nav>
         <button data-view="board">Board</button>
         <button data-view="games">My games</button>
+        <button data-view="drill">Drill</button>
         <button data-view="profiles">Profiles</button>
       </nav>
       <span class="who"><span id="active-profile"></span> <span id="offline-badge" hidden title="App cached: works offline">● offline</span></span>
@@ -38,20 +39,35 @@
             <select id="mode">
               <option value="free">Play both sides</option>
               <option value="analysis">Analysis</option>
-              <option value="play">Play vs Stockfish</option>
+              <option value="play">Play vs bot</option>
             </select>
-            <span id="level-row" hidden>
-              <select id="level"></select>
-              <select id="player-color">
-                <option value="white">I play White</option>
-                <option value="black">I play Black</option>
-              </select>
-            </span>
           </div>
+          <div id="play-row" class="row" hidden>
+            <select id="opponent" title="Opponent"></select>
+            <select id="player-color" title="Your colour">
+              <option value="white">I play White</option>
+              <option value="black">I play Black</option>
+            </select>
+            <select id="time-mode" title="Clock"></select>
+            <button id="btn-resign" hidden>Resign</button>
+          </div>
+          <div id="clocks" hidden><div id="clock-bot" class="clock"></div><div id="clock-you" class="clock"></div></div>
           <div id="status"></div>
           <div id="engine-line" hidden></div>
+          <div id="play-note" hidden></div>
           <div id="game-header"></div>
+          <div id="opening" class="meta"></div>
           <div id="moves"></div>
+          <section id="review-panel">
+            <div class="row">
+              <button id="btn-review">Review game</button>
+              <button id="btn-review-stop" hidden>Stop</button>
+              <span id="review-progress" class="meta"></span>
+            </div>
+            <pre id="review-summary"></pre>
+            <figure id="eval-chart" class="fig"></figure>
+            <figure id="clock-chart" class="fig"></figure>
+          </section>
           <details>
             <summary>Import / export (FEN or PGN)</summary>
             <textarea id="import-text" rows="5" placeholder="Paste a FEN or a PGN here"></textarea>
@@ -82,9 +98,29 @@
             <option value="draw">Draws</option>
           </select>
         </div>
+        <div class="row">
+          <button id="btn-batch-review">Review 5 newest unreviewed</button>
+          <button id="btn-batch-stop" hidden>Stop</button>
+          <span id="batch-progress" class="meta"></span>
+        </div>
         <p id="games-summary"></p>
         <ul id="games-list"></ul>
         <button id="btn-more" hidden>Show more</button>
+      </section>
+
+      <!-- DRILL -->
+      <section id="view-drill" class="view">
+        <div class="board-wrap"><div id="drill-board" class="cg-wrap"></div></div>
+        <div class="side">
+          <p id="drill-summary" class="meta"></p>
+          <p id="drill-prompt"></p>
+          <p id="drill-feedback"></p>
+          <div class="row">
+            <button id="drill-show">Show answer</button>
+            <button id="drill-next" hidden>Next puzzle</button>
+            <button id="drill-open">Open the game</button>
+          </div>
+        </div>
       </section>
 
       <!-- PROFILES -->
