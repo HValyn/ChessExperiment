@@ -10,8 +10,11 @@ import { DrillView } from './drill-view';
 import { GamesView, gameSource } from './games-view';
 import { ProfilesView } from './profiles-view';
 import { ReviewView } from './review-view';
+import { TrainView } from './train-view';
+import { KidsView } from './kids-view';
+import { Editor } from './editor';
 
-type View = 'board' | 'games' | 'drill' | 'profiles';
+type View = 'board' | 'games' | 'drill' | 'train' | 'kids' | 'editor' | 'profiles';
 
 const board = new BoardScreen();
 const profiles = new ProfilesView(() => games.refresh());
@@ -42,7 +45,33 @@ const drill = new DrillView(
   },
 );
 
+const engineForTraining = () => {
+  board.releaseEngine();
+  return board.engineInstance();
+};
+const train = new TrainView(board, () => profiles.active ?? 'guest', engineForTraining, () => show('board'));
+const kids = new KidsView();
+const editor = new Editor((fen) => {
+  board.load(fen);
+  show('board');
+});
+document.getElementById('ed-cancel')!.onclick = () => show('board');
+document.getElementById('btn-editor')!.onclick = () => {
+  editor.open(board.getGame().history({ verbose: true })[board.getPly() - 1]?.after ?? board.getGame().getHeaders().FEN ?? 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+  show('editor');
+};
+document.getElementById('btn-rep-add')!.onclick = async () => {
+  const line = board.getGame().history().slice(0, board.getPly());
+  const msg = document.getElementById('rep-msg')!;
+  if (board.getGame().getHeaders().FEN) {
+    msg.textContent = 'Only lines from the normal start position can go in the repertoire.';
+    return;
+  }
+  msg.textContent = await train.repertoire.addLine(line, board.orientation());
+};
+
 function show(view: View) {
+  if (view !== 'train') train.classics?.leave();
   for (const el of document.querySelectorAll('.view')) el.classList.toggle('active', el.id === `view-${view}`);
   for (const el of document.querySelectorAll<HTMLButtonElement>('nav button')) {
     el.classList.toggle('active', el.dataset.view === view);
@@ -50,6 +79,8 @@ function show(view: View) {
   if (view === 'games') games.refresh();
   if (view === 'drill') drill.refresh();
   if (view === 'profiles') profiles.refresh();
+  if (view === 'train') train.refresh();
+  if (view === 'kids') kids.refresh();
 }
 
 for (const b of document.querySelectorAll<HTMLButtonElement>('nav button')) {

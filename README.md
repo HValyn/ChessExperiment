@@ -16,6 +16,10 @@ to sync games from the Chess.com public API.
   bot, and Stockfish levels; optional clocks including "panic" modes; premoves.
 - **Review:** move labels (?! ? ??), accuracy, eval graph, clock-usage graph.
 - **Drill:** your own mistakes as spaced-repetition puzzles.
+- **Train:** gambit plan cards + sparring vs Maia from the gambit position, opening repertoire
+  trainer (spaced repetition), "guess the move" through famous games.
+- **Kids:** piece "star worlds" and mini-games for young children (no clock, no losing screens).
+- **Position editor** with photo tracing (lay a photo of a board under the pieces).
 - **Chess.com import:** one profile per username, incremental sync of all monthly archives +
   ratings, "My games" list with filters and batch review.
 - Works fully offline after one online load (app, engine, Maia models and openings are precached, ~6 MB).
@@ -49,6 +53,7 @@ GPL-3.0-or-later. See [LICENSE](LICENSE).
 | [Dexie.js](https://dexie.org) | IndexedDB wrapper | Apache-2.0 |
 | [Maia Chess](https://github.com/CSSLab/maia-chess) (CSSLab, University of Toronto) | human-like move prediction models 1100/1500/1900, converted by `pipeline/maia_export.py` | GPL-3.0 |
 | [Leela Chess Zero](https://github.com/LeelaChessZero/lc0) | network format, input encoding and policy map that Maia uses (`app/src/maia-policy.json` is derived from lc0's tables) | GPL-3.0 |
+| [Lichess database](https://database.lichess.org) | optional gambit statistics via `pipeline/gambit_stats.py` (not shipped unless you run it) | CC0 |
 | [Lichess chess-openings](https://github.com/lichess-org/chess-openings) | opening names (`app/public/openings.json`) | CC0 |
 | [Vite](https://vite.dev), [vite-plugin-pwa](https://vite-pwa-org.netlify.app) / Workbox | build tooling, service worker | MIT |
 | Chess.com [Published-Data API](https://www.chess.com/news/view/published-data-api) | game import (your own public data) | Chess.com terms |

@@ -13,6 +13,12 @@ import { pvToSan } from './san';
 
 type Mode = 'free' | 'analysis' | 'play';
 type Color = 'white' | 'black';
+export interface GameEnd {
+  result: 'win' | 'loss' | 'draw'; // from your point of view
+  tag?: string;
+  color: Color;
+  pgn: string;
+}
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const other = (c: Color): Color => (c === 'white' ? 'black' : 'white');
@@ -27,6 +33,10 @@ export class BoardScreen {
   private changeListeners: (() => void)[] = [];
   /** Your side and where the game came from, if known (lets the review create drill puzzles). */
   context: { color?: Color; source?: string; url?: string } = {};
+  /** Called when a game vs the bot ends (spar stats use this). */
+  private endListeners: ((e: GameEnd) => void)[] = [];
+  /** Set by playFrom (e.g. a gambit spar); cleared by New / load. */
+  private playTag: { tag: string; source: string } | null = null;
 
   // play mode
   private playerColor: Color = 'white';
@@ -127,13 +137,14 @@ export class BoardScreen {
         ? new GameClock({ white: this.playerColor === 'white' ? tm.you : tm.bot, black: this.playerColor === 'black' ? tm.you : tm.bot })
         : null;
     const h = (k: string, v: string) => this.game.setHeader(k, v);
-    h('Event', 'Training game');
+    h('Event', this.playTag ? this.playTag.source : 'Training game');
     h('Date', new Date().toISOString().slice(0, 10).replace(/-/g, '.'));
     h(this.playerColor === 'white' ? 'White' : 'Black', 'You');
     h(this.playerColor === 'white' ? 'Black' : 'White', this.opponent.name);
     if (tm.you) h('TimeControl', tm.id);
     h('Result', '*');
-    this.context = { color: this.playerColor, source: `vs ${this.opponent.name.split(' (')[0]} · ${new Date().toLocaleDateString()}` };
+    const vs = `vs ${this.opponent.name.split(' (')[0]} · ${new Date().toLocaleDateString()}`;
+    this.context = { color: this.playerColor, source: this.playTag ? `${this.playTag.source} ${vs}` : vs };
     this.clock?.start(colorName(this.game.turn()), performance.now());
     this.cg.set({ orientation: this.playerColor });
     this.startTicker();
@@ -169,6 +180,8 @@ export class BoardScreen {
     const note = $('play-note').textContent;
     $('play-note').textContent = `${verdict}: ${why}. Press New for another game, or Review to analyse it.${note ? '  ' + note : ''}`;
     this.renderClocks();
+    const score = result === '1/2-1/2' ? 'draw' : youWon ? 'win' : 'loss';
+    for (const fn of this.endListeners) fn({ result: score, tag: this.playTag?.tag, color: this.playerColor, pgn: this.game.pgn() });
   }
 
   private startTicker() {
@@ -256,6 +269,7 @@ export class BoardScreen {
     this.ply = 0;
     this.labels.clear();
     this.context = context;
+    this.playTag = null;
     if (orientation) this.cg.set({ orientation });
     if (this.mode === 'play') this.setMode('free');
     this.update();
@@ -263,6 +277,7 @@ export class BoardScreen {
 
   /** New game from the start position. */
   reset() {
+    this.playTag = null;
     this.game = new Chess();
     this.ply = 0;
     this.labels.clear();
@@ -272,6 +287,35 @@ export class BoardScreen {
       this.token++;
       this.update();
     }
+  }
+
+  /**
+   * Start a game vs a bot from the position after `sanMoves` (e.g. a gambit line).
+   * `tag` comes back in onGameEnd so the caller can keep statistics.
+   */
+  playFrom(sanMoves: string[], color: Color, opts: { opponentId?: string; tag: string; source: string }) {
+    const g = new Chess();
+    for (const m of sanMoves) g.move(m);
+    this.game = g;
+    this.ply = sanMoves.length;
+    this.labels.clear();
+    this.playTag = { tag: opts.tag, source: opts.source };
+    this.playerColor = color;
+    $<HTMLSelectElement>('player-color').value = color;
+    const opp = OPPONENTS.find((o) => o.id === opts.opponentId);
+    if (opp) {
+      this.opponent = opp;
+      $<HTMLSelectElement>('opponent').value = opp.id;
+    }
+    this.setMode('play');
+  }
+
+  onGameEnd(fn: (e: GameEnd) => void) {
+    this.endListeners.push(fn);
+  }
+
+  orientation(): Color {
+    return this.cg.state.orientation;
   }
 
   exportPgn(): string {

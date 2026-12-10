@@ -13,6 +13,8 @@
         <button data-view="board">Board</button>
         <button data-view="games">My games</button>
         <button data-view="drill">Drill</button>
+        <button data-view="train">Train</button>
+        <button data-view="kids">Kids</button>
         <button data-view="profiles">Profiles</button>
       </nav>
       <span class="who"><span id="active-profile"></span> <span id="offline-badge" hidden title="App cached: works offline">● offline</span></span>
@@ -68,6 +70,11 @@
             <figure id="eval-chart" class="fig"></figure>
             <figure id="clock-chart" class="fig"></figure>
           </section>
+          <div class="row">
+            <button id="btn-rep-add" title="Saves your moves of this line (up to the shown move) for the colour at the bottom of the board">Add line to my repertoire</button>
+            <button id="btn-editor">Set up position / from photo</button>
+            <span id="rep-msg" class="meta"></span>
+          </div>
           <details>
             <summary>Import / export (FEN or PGN)</summary>
             <textarea id="import-text" rows="5" placeholder="Paste a FEN or a PGN here"></textarea>
@@ -119,6 +126,69 @@
             <button id="drill-show">Show answer</button>
             <button id="drill-next" hidden>Next puzzle</button>
             <button id="drill-open">Open the game</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAIN: gambits, repertoire, guess the move -->
+      <section id="view-train" class="view">
+        <div class="board-wrap"><div id="train-board" class="cg-wrap"></div></div>
+        <div class="side">
+          <div id="train-tabs" class="row seg">
+            <button data-pane="gambits">Gambits</button>
+            <button data-pane="repertoire">Repertoire</button>
+            <button data-pane="classics">Guess the move</button>
+          </div>
+          <div id="train-gambits"></div>
+          <div id="train-repertoire" hidden></div>
+          <div id="train-classics" hidden></div>
+        </div>
+      </section>
+
+      <!-- KIDS -->
+      <section id="view-kids" class="view">
+        <div id="kids-home"></div>
+        <div id="kids-play" hidden>
+          <div class="board-wrap"><div id="kids-board" class="cg-wrap"></div></div>
+          <div id="kids-side" class="side"></div>
+        </div>
+      </section>
+
+      <!-- POSITION EDITOR (opened from the Board) -->
+      <section id="view-editor" class="view">
+        <div class="board-wrap" id="editor-wrap">
+          <div id="editor-board" class="cg-wrap"></div>
+          <img id="ed-overlay" alt="" hidden />
+        </div>
+        <div class="side">
+          <h2>Set up a position</h2>
+          <div id="ed-palette" class="cg-wrap palette"></div>
+          <div class="row">
+            <button id="ed-start">Start position</button>
+            <button id="ed-clear">Empty board</button>
+            <button id="ed-flip">Flip</button>
+          </div>
+          <div class="row">
+            <select id="ed-turn"><option value="w">White to move</option><option value="b">Black to move</option></select>
+            <label><input type="checkbox" id="ed-K" /> O-O</label>
+            <label><input type="checkbox" id="ed-Q" /> O-O-O</label>
+            <label><input type="checkbox" id="ed-k" /> …O-O</label>
+            <label><input type="checkbox" id="ed-q" /> …O-O-O</label>
+          </div>
+          <input id="ed-fen" readonly class="mono" />
+          <p id="ed-msg" class="meta"></p>
+          <div class="row">
+            <button id="ed-use" class="primary">Use this position</button>
+            <button id="ed-cancel">Cancel</button>
+          </div>
+          <h3>From a photo or screenshot</h3>
+          <p class="meta">Pick a picture of a board. Mark its corners, and it appears under the pieces so you can copy the position onto it.</p>
+          <input type="file" id="ed-photo" accept="image/*" />
+          <p id="ed-photo-help" class="meta"></p>
+          <canvas id="ed-canvas" hidden></canvas>
+          <div id="ed-photo-tools" class="row" hidden>
+            <label>Photo <input type="range" id="ed-opacity" min="0" max="1" step="0.05" value="0.5" /></label>
+            <button id="ed-photo-hide">Show/hide photo</button>
           </div>
         </div>
       </section>

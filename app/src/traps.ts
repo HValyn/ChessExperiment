@@ -1,7 +1,7 @@
 // Hand-picked opening traps for the "trap bots". A trap bot follows a line while your moves
 // match it, and falls back to Maia as soon as you leave it. Every line is checked by
 // test/traps.test.ts: all moves legal, and every line marked `mate` really ends in mate.
-// Phase 3 will replace this list with traps ranked from real games at your rating.
+// (Gambits with plan cards are in gambits.json; pipeline/gambit_stats.py scores them on Lichess data.)
 
 export interface Trap {
   name: string;

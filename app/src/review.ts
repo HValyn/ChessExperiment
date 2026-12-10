@@ -201,3 +201,23 @@ export async function analyseGame(
   opts.onProgress?.(fens.length, fens.length);
   return evals;
 }
+
+/** Evaluate one position (cached in IndexedDB like the review). Null if the engine was taken over. */
+export async function evalPosition(fen: string, engine: Engine, db: AppDB, depth: number): Promise<PlyEval | null> {
+  const term = terminalEval(new Chess(fen));
+  if (term) return term;
+  const key = posKey(fen);
+  const cached = await db.evals.get(key);
+  if (cached && cached.depth >= depth) return cached;
+  const res = await engine.search(fen, `depth ${depth}`, 20);
+  if (!res || !res.info) return null;
+  const e: EvalRecord = { fen: key, depth: res.info.depth, cp: res.info.cp, mate: res.info.mate, best: res.bestMove, pv: res.info.pv.slice(0, 6) };
+  await db.evals.put(e);
+  return e;
+}
+
+/** "+0.35", "-1.20" or "#3" from White's point of view. */
+export function formatEval(e: Pick<PlyEval, 'cp' | 'mate'>): string {
+  if (e.mate !== undefined) return `#${e.mate}`;
+  return ((e.cp ?? 0) / 100).toFixed(2).replace(/^(?!-)/, '+');
+}

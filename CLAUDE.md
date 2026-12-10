@@ -37,6 +37,18 @@ app/src/openings.ts       opening lookup by FEN (data: public/openings.json from
 app/src/srs.ts            Leitner spaced repetition schedule
 app/src/drill-view.ts     Drill tab: due puzzles on their own board
 app/src/san.ts            pvToSan helper
+app/src/dom.ts            $ / h() element helpers, numbered() move text
+app/src/mini-board.ts     MiniBoard: small chessground+chess.js board for training screens
+app/src/train-view.ts     Train tab: one board shared by the three trainers below
+app/src/gambits.json      gambit lines + plan cards (also read by pipeline/gambit_stats.py)
+app/src/gambits.ts        GAMBITS, sanTokens (fast PGN -> SAN), gambits/openings in your games
+app/src/gambits-view.ts   Train → Gambits: cards, spar (BoardScreen.playFrom), stats
+app/src/repertoire.ts     repertoire logic (yourMoves, linesToRows, STARTER lines)
+app/src/repertoire-view.ts Train → Repertoire: SRS training of your opening moves
+app/src/classics.ts       famous games (data) ; classics-view.ts: Train → Guess the move
+app/src/kids.ts           kid-mode rules: star-world levels + BFS, mini-game generators, pawn race
+app/src/kids-view.ts      Kids tab UI
+app/src/editor.ts         position editor + photo tracing (Board → Set up position)
 app/src/engine.ts         Engine (UCI worker wrapper), LEVELS, ANALYSIS_DEPTH, parseInfo, whiteWinPercent
 app/src/pgn.ts            pure helpers: Chess.com JSON -> GameRecord, time controls, FEN/PGN detection, %clk
 app/src/chesscom.ts       Chess.com API: getJson (retry/back-off), syncProfile (incremental), ratingsFromStats
@@ -45,12 +57,12 @@ app/src/games-view.ts     "My games" list
 app/src/profiles-view.ts  profiles + sync UI
 app/test/                 Vitest tests + fixtures
 app/public/maia/          converted Maia weights (maia-<rating>.bin, fp16), committed
-pipeline/                 Python data scripts (maia_export.py)
+pipeline/                 Python data scripts (maia_export.py, gambit_stats.py)
 docs/DEV.md               how to run/test (Ubuntu, Android via adb reverse, offline, CORS notes)
 docs/ROADMAP.md           phases
 ```
 
-## Data model (IndexedDB "chess-trainer", Dexie version 2)
+## Data model (IndexedDB "chess-trainer", Dexie version 3)
 - `profiles` key `username` (lower-case); `displayName`, `addedAt`, `lastSyncAt`.
 - `games` key `[profile+url]`, index `profile`, `[profile+endTime]`. A `GameRecord` (see pgn.ts) is
   from the profile owner's point of view (color, result win/loss/draw, ratings) + full PGN **with
@@ -61,7 +73,10 @@ docs/ROADMAP.md           phases
   `[profile+url]` (accuracy, opening, label counts), `puzzles` key `id` = `profile|url|ply`, index
   `[profile+due]` (fen, best, played, label, winBefore, Leitner box/due, attempts/correct).
   Board games not from Chess.com are keyed `local:<hash of PGN>`. deleteProfile removes reviews+puzzles too.
-- Schema changes: add `this.version(3).stores(...)` (+ upgrade fn). Never edit earlier versions.
+- v3 added: `spars` (++id, index profile, gambit: role played|faced, result, pgn) and `repertoire`
+  key `id` = `profile|color|fen4`, index `[profile+due]` (line, san, Leitner fields). One move per
+  position per colour; adding a different move replaces it.
+- Schema changes: add `this.version(4).stores(...)` (+ upgrade fn). Never edit earlier versions.
 - Active profile is in `localStorage.activeProfile`.
 
 ## Decisions made so far
@@ -85,6 +100,13 @@ docs/ROADMAP.md           phases
   0.25 "steady". Strengths uncalibrated. Bot think time 0.6-3 s, less when low on time.
 - Timed games: undo disabled, auto-queen, premoves on, flag = loss unless opponent can't mate.
   Played moves get `%clk` comments so the clock graph works on them.
+- Gambit spars: BoardScreen.playFrom(moves, color, {opponentId, tag}) + onGameEnd(tag) -> db.spars.
+  Gambit stats in your games = exact SAN-prefix match of the first moves (no transpositions).
+- Repertoire training asks shortest lines first; the move must match exactly.
+- Guess the move: exact = 2 pts; else both moves evaluated (depth 12, cached) and within 5% win = 1 pt.
+- Kid mode: own move rules for star worlds (no kings needed), chess.js for check/mate games;
+  progress in localStorage `kids-progress`; best guess-the-move scores in `classics-best`.
+- Photo -> FEN is tracing only (no recognition model), see ROADMAP.
 - Trap bot follows a curated trap line while you stay on it, else plays Maia 1100 at T=0.5.
 - Chess.com CORS: believed OK (`Access-Control-Allow-Origin: *`) but not yet verified live. Fallback
   plan if blocked: Capacitor (Android) / Tauri (desktop) native HTTP inside `getJson()` only. No server.
@@ -97,5 +119,5 @@ docs/ROADMAP.md           phases
 - Don't push or add remotes without the owner asking.
 
 ## Roadmap
-See docs/ROADMAP.md. Phases 0, 1 (review + drill) and 2 (Maia bots, clocks, trap bot) done.
-Next: Phase 3 gambit sparring (not started).
+See docs/ROADMAP.md. Phases 0–5 done (photo -> FEN simplified to tracing; Lichess gambit
+stats script written but not yet run). Next: owner's feedback from real use.

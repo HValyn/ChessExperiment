@@ -1,0 +1,212 @@
+[
+  {
+    "id": "fried-liver",
+    "name": "Fried Liver Attack",
+    "side": "white",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5",
+    "idea": "Ng5 and Bc4 both hit f7, the weakest square near Black's king. Black must react at once.",
+    "plan": [
+      "After 4...d5 5.exd5 Nxd5?! play 6.Nxf7! Kxf7 7.Qf3+ Ke6 8.Nc3: the king is stuck in the centre.",
+      "After 4...d5 5.exd5 Na5 (the good reply) play 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 and you are a pawn up; Black has some activity.",
+      "If Black ignores f7 (4...h6?), take: 5.Nxf7 forks queen and rook."
+    ],
+    "defend": "As Black, after 4.Ng5 play 4...d5 5.exd5 Na5! (not ...Nxd5), or the sharp 4...Bc5 (Traxler).",
+    "mistakes": ["Moving the queen out too early instead of developing", "Retreating the knight from g5 without a reason"]
+  },
+  {
+    "id": "evans",
+    "name": "Evans Gambit",
+    "side": "white",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4",
+    "idea": "Give the b-pawn to gain time: c3 and d4 build a big centre while Black's bishop runs.",
+    "plan": [
+      "After 4...Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O: develop fast, Qb3 and Ba3 hit f7 and the king.",
+      "Aim pieces at f7 and the uncastled king; open the centre with e5 or cxd4.",
+      "If Black declines with 4...Bb6, play a4 or b5 to gain space on the queenside."
+    ],
+    "defend": "Take the pawn, retreat 5...Ba5, give back material with ...d6 and castle quickly.",
+    "mistakes": ["Grabbing pawns back slowly instead of developing", "Forgetting the queen check ideas Qb3"]
+  },
+  {
+    "id": "scotch-gambit",
+    "name": "Scotch Gambit",
+    "side": "white",
+    "moves": "e4 e5 Nf3 Nc6 d4 exd4 Bc4",
+    "idea": "Leave the d4 pawn for now and develop with tempo; e5 and Ng5 ideas against f7.",
+    "plan": [
+      "After 4...Nf6 play 5.e5! d5 6.Bb5 Ne4 7.Nxd4: active pieces, Black's knight can be chased.",
+      "After 4...Bc5 5.c3 transposes to Italian/Evans-style play with a fast centre.",
+      "Castle early; recapture on d4 when it costs nothing."
+    ],
+    "defend": "4...Nf6 5.e5 d5! hits the bishop and frees your game.",
+    "mistakes": ["Recapturing on d4 with the queen too early, letting ...Nc6 gain time"]
+  },
+  {
+    "id": "danish",
+    "name": "Danish Gambit",
+    "side": "white",
+    "moves": "e4 e5 d4 exd4 c3",
+    "idea": "Give one or two pawns for two bishops aiming at Black's king and a big lead in development.",
+    "plan": [
+      "After 3...dxc3 4.Bc4 cxb2 5.Bxb2: both bishops rake the board (f7 and g7).",
+      "Develop Nc3, Nf3, Qb3/Qe2, castle, then attack f7 and the long diagonal.",
+      "If Black plays 3...d5 (the best defence), play 4.exd5 Qxd5 5.cxd4 with a normal game."
+    ],
+    "defend": "3...d5! gives the pawn back and frees your pieces. Do not grab every pawn.",
+    "mistakes": ["Slow moves like h3 or a3 instead of developing", "Trading queens when you are pawns down"]
+  },
+  {
+    "id": "kings-gambit",
+    "name": "King's Gambit",
+    "side": "white",
+    "moves": "e4 e5 f4",
+    "idea": "Offer the f-pawn to deflect Black's e-pawn, play d4, and use the open f-file.",
+    "plan": [
+      "After 2...exf4 3.Nf3: stop ...Qh4+, then d4, Bxf4 or Bc4 and castle.",
+      "The f-file opens after you win back f4: rook to f1 points at f7.",
+      "If 2...Bc5 (declined) play 3.Nf3 d6 4.c3 and d4 later."
+    ],
+    "defend": "2...exf4 3.Nf3 d5! or 3...g5 keeps the pawn; or decline with 2...Bc5.",
+    "mistakes": ["Allowing ...Qh4+ when it hurts", "Forgetting your king is airy on the a7-g1 diagonal"]
+  },
+  {
+    "id": "vienna-gambit",
+    "name": "Vienna Gambit",
+    "side": "white",
+    "moves": "e4 e5 Nc3 Nf6 f4",
+    "idea": "A King's Gambit where Nc3 is already out: f4xe5 then d4 builds a strong centre.",
+    "plan": [
+      "After 3...d5 4.fxe5 Nxe4 5.Nf3: develop, Qe2 hits the e4 knight.",
+      "After 3...exf4 4.e5 Ng8 5.Nf3: space and quick development.",
+      "Castle short, use the f-file."
+    ],
+    "defend": "3...d5! strikes back in the centre.",
+    "mistakes": ["Leaving the e5 pawn without support"]
+  },
+  {
+    "id": "halloween",
+    "name": "Halloween Gambit",
+    "side": "white",
+    "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5",
+    "idea": "Sacrifice a knight for two pawns and a huge pawn centre that chases Black's knights.",
+    "plan": [
+      "After 4...Nxe5 5.d4 Ng6 6.e5 Ng8 7.Bc4: the knights are pushed back, f4-f5 follows.",
+      "Keep pushing pawns with tempo; Black's pieces must not get good squares.",
+      "Objectively risky: fun at fast time controls, where defending is hard."
+    ],
+    "defend": "Take the knight, then give a pawn back with ...d6 or ...Bb4 to develop.",
+    "mistakes": ["Slow piece moves that let Black untangle"]
+  },
+  {
+    "id": "smith-morra",
+    "name": "Smith-Morra Gambit",
+    "side": "white",
+    "moves": "e4 c5 d4 cxd4 c3",
+    "idea": "Against the Sicilian: a pawn for fast development and open c- and d-files.",
+    "plan": [
+      "After 3...dxc3 4.Nxc3: Nf3, Bc4, O-O, Qe2, Rd1 and Rc1 aim at d6 and c7.",
+      "Watch for Nd5 and Nb5 jumps and e5 breaks.",
+      "If 3...Nf6 4.e5 Nd5 5.cxd4 (or Nf3): a c3-Sicilian structure."
+    ],
+    "defend": "Accept and develop with ...Nc6, ...e6, ...a6, ...Nge7; or decline with 3...Nf6 or 3...d5.",
+    "mistakes": ["Allowing ...Nb4/ ...Qb6 hits on f2 and b2"]
+  },
+  {
+    "id": "blackmar-diemer",
+    "name": "Blackmar-Diemer Gambit",
+    "side": "white",
+    "moves": "d4 d5 e4 dxe4 Nc3 Nf6 f3",
+    "idea": "Open the f-file and develop fast against a queen's-pawn player.",
+    "plan": [
+      "After 4...exf3 5.Nxf3: Bd3, O-O, Qe1-h4 is a typical attack on h7.",
+      "The f-file is your attack lane: Rf1 and Bg5 pin the f6 knight.",
+      "Keep the d4 pawn safe from ...Qxd4."
+    ],
+    "defend": "4...exf3 5.Nxf3 Bg4 or ...e6 and quick ...c5.",
+    "mistakes": ["Forgetting the d4 pawn after the c3 knight moves"]
+  },
+  {
+    "id": "queens-gambit",
+    "name": "Queen's Gambit",
+    "side": "white",
+    "moves": "d4 d5 c4",
+    "idea": "Not a real gambit: if Black takes c4 you win it back and keep the centre.",
+    "plan": [
+      "After 2...dxc4 3.e3 (or Nf3 and e3) then Bxc4: big centre and free development.",
+      "After 2...e6 3.Nc3 Nf6 4.Bg5: pressure on d5, then e3, Nf3, Bd3 and castle.",
+      "Don't try to hold c4 with b3/a4 too early; development first."
+    ],
+    "defend": "2...e6 or 2...c6 keeps d5; if you take with 2...dxc4 don't hold it with ...b5.",
+    "mistakes": ["Playing ...b5 to keep the pawn and getting hit by a4"]
+  },
+  {
+    "id": "stafford",
+    "name": "Stafford Gambit",
+    "side": "black",
+    "moves": "e4 e5 Nf3 Nf6 Nxe5 Nc6",
+    "idea": "Give a pawn for open lines and lots of traps against f2 and the white king.",
+    "plan": [
+      "After 4.Nxc6 dxc6: ...Bc5, ...Ng4 and ...Qh4 aim at f2.",
+      "If 5.d3 Bc5 6.Bg5?? Nxe4! wins (trap); 6.Be2 h5! keeps the attack going.",
+      "If White plays 5.Nc3 Bc5 6.Be2 calmly, Black is just a pawn down: keep pieces active."
+    ],
+    "defend": "As White, 4.Nxc6 dxc6 5.d3 and Be2/Nc3, or 5.Nc3: develop and castle; don't play Bg5.",
+    "mistakes": ["Trading pieces when you are a pawn down"]
+  },
+  {
+    "id": "traxler",
+    "name": "Traxler Counterattack",
+    "side": "black",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5",
+    "idea": "Answer the Fried Liver threat with a counter-sacrifice on f2.",
+    "plan": [
+      "After 5.Nxf7 Bxf2+! 6.Kxf2 Nxe4+ the white king is in the open.",
+      "After 5.Bxf7+ Ke7: the bishop must retreat and Black gets ...d5/...Rf8 play.",
+      "Very sharp: know these first moves; every tempo matters."
+    ],
+    "defend": "As White, 5.Bxf7+ Ke7 6.Bd5 is the practical choice; avoid 5.Nxf7 unless prepared.",
+    "mistakes": ["Slow moves like ...h6 when attacking speed matters"]
+  },
+  {
+    "id": "englund",
+    "name": "Englund Gambit",
+    "side": "black",
+    "moves": "d4 e5",
+    "idea": "Offer e5 to set quick queen traps against careless development.",
+    "plan": [
+      "After 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4? Qb4+ hits b2 and f4 (trap).",
+      "Develop ...Nc6, ...Qe7, win back e5 when possible.",
+      "Objectively dubious: use it as a surprise at blitz."
+    ],
+    "defend": "As White, 2.dxe5 Nc6 3.Nf3 Qe7 4.Qd5! or 4.Nc3, and watch b2.",
+    "mistakes": ["Moving the queen again and again"]
+  },
+  {
+    "id": "budapest",
+    "name": "Budapest Gambit",
+    "side": "black",
+    "moves": "d4 Nf6 c4 e5",
+    "idea": "Strike at the centre; regain e5 with ...Ng4 and ...Nc6, with quick development.",
+    "plan": [
+      "After 3.dxe5 Ng4: ...Nc6 and ...Bb4+ win back e5.",
+      "Watch the trap 4.Bf4 Nc6 5.Nf3 Bb4+ 6.Nbd2 Qe7 7.a3?? Ngxe5 8.axb4?? Nd3#.",
+      "Castle and use the open e-file."
+    ],
+    "defend": "As White, 3.dxe5 Ng4 4.Bf4 Nc6 5.Nf3 and give the pawn back calmly.",
+    "mistakes": ["Delaying the recapture so long that White consolidates"]
+  },
+  {
+    "id": "albin",
+    "name": "Albin Countergambit",
+    "side": "black",
+    "moves": "d4 d5 c4 e5",
+    "idea": "Hit back in the centre; the d4 pawn after ...exd4 cramps White.",
+    "plan": [
+      "After 3.dxe5 d4: ...Nc6, ...Bg4/ ...Be6, ...Qd7 and long castling.",
+      "The famous trap: 4.e3? Bb4+ 5.Bd2 dxe3! 6.Bxb4?? exf2+ 7.Ke2 fxg1=N+!",
+      "Win back the e5 pawn later with ...Nge7-g6."
+    ],
+    "defend": "As White, 3.dxe5 d4 4.Nf3 Nc6 5.g3 and fianchetto; don't play e3.",
+    "mistakes": ["Leaving the d4 pawn without support"]
+  }
+]

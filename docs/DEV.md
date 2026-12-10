@@ -22,6 +22,8 @@ Generated data that is committed (you only rerun these to change it):
 - `app/public/maia/*.bin`, `app/src/maia-policy.json`, `app/test/maia-vector.json`:
   `python pipeline/maia_export.py [ratings...]` from the repo root (needs Python 3 + numpy). See `pipeline/README.md`.
 
+- `app/public/gambit-stats.json` (optional, not committed yet): `pipeline/gambit_stats.py`, see `pipeline/README.md`.
+
 The offline precache is about 6 MB: Stockfish lite ~1.8 MB, three Maia models ~1.2 MB each, the rest small.
 
 `npm run dev` / `build` first copy the Stockfish engine from `node_modules/stockfish/bin/` into
@@ -31,7 +33,7 @@ The offline precache is about 6 MB: Stockfish lite ~1.8 MB, three Maia models ~1
 1. `npm run build && npm run preview`, open http://localhost:4173 in Chrome.
 2. Wait for the green "● offline" badge in the top right (service worker has cached everything).
 3. DevTools → Network → set throttling to "Offline" (or DevTools → Application → Service workers → Offline), reload.
-   Board, analysis, bots (Maia and Stockfish), review, drill and My games all work; only Sync fails (with a message).
+   Board, analysis, bots (Maia and Stockfish), review, drill, Train, Kids and My games all work; only Sync fails (with a message).
 4. To reset: DevTools → Application → Storage → "Clear site data" (this also deletes your synced games).
 
 ## Testing on your Android phone

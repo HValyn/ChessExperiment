@@ -29,13 +29,39 @@ IndexedDB per profile, "My games" list, PWA offline support.
 Open questions for later: calibrate bot strengths against your real results; more Maia models
 (1200–1800 are one command away: `python pipeline/maia_export.py 1100 1200 ...`).
 
-## Phase 3: Gambit sparring
-- Spar from key gambit positions, with "plan cards" explaining the ideas.
-- Python pipeline (`pipeline/`): mine your games plus a Lichess database slice (your rating
-  band, blitz/rapid) with Stockfish to rank the traps and gambits that actually score at your level.
+## Phase 3: Gambit sparring ✅ (done)
+- **Train → Gambits:** 15 gambits (10 for White, 5 for Black), each with a plan card: the idea,
+  the plan, how to meet it, typical mistakes, and a live engine evaluation of the position.
+- **Spar** from the gambit position against a Maia bot of your choice, either playing the gambit or
+  defending against it. Spar results are stored and shown per gambit. Spars are normal games, so
+  Review and Drill work on them.
+- **Your numbers:** how often each gambit appears in your synced Chess.com games and how you score,
+  plus "Your openings": your score per opening family, as White and as Black.
+- **Lichess numbers:** `pipeline/gambit_stats.py` streams a Lichess monthly database, filters your
+  rating band (default 600–1100, blitz+rapid) and counts how each gambit scores. Output goes to
+  `app/public/gambit-stats.json` and shows up on the cards. **Not run yet** (the development sandbox
+  could not reach database.lichess.org); tested on a small sample file.
+- Simplified: gambits are hand-picked, not mined from data. The script ranks them; it does not
+  discover new ones.
 
-## Phase 4: Kid mode (for a 5-year-old)
-Piece-by-piece levels, mini-games, no clock, no losing screens.
+## Phase 4: Kid mode ✅ (done)
+- **Kids tab:** big colourful tiles, no clock, no losing screens. A wrong try says "try again";
+  every finished level earns at least one star.
+- **Star worlds** for each piece (rook, bishop, queen, king, knight, pawn): 18 levels with stars to
+  collect, rocks in the way and sleeping pieces to capture. 1–3 stars by number of moves (the
+  fewest possible is computed). A pawn that reaches the end becomes a queen.
+- **Games:** Find the piece, Give check, Checkmate in one (random positions, 5 rounds) and Pawn race
+  against a gentle bot. A small jingle plays on success (Web Audio, no files).
+- Progress is stored on the device (localStorage), not per profile.
 
-## Phase 5: Extras
-Historic games "guess the move", opening repertoire trainer, photo → FEN.
+## Phase 5: Extras ✅ (done, with one simplification)
+- **Guess the move (Train tab):** 9 famous games (Opera game, Immortal, Evergreen, Game of the
+  Century, ...). You play the winner: 2 points for the game move, 1 for a move the engine rates about
+  as well, hints cost a point. Best scores are kept.
+- **Opening repertoire trainer (Train tab):** add lines from the Board ("Add line to my repertoire",
+  colour = the side at the bottom), or load a starter repertoire. Each of your moves is a
+  spaced-repetition card; training shows the position and asks for your move.
+- **Photo → FEN, simplified:** a position editor (Board → "Set up position / from photo") with
+  "photo tracing": pick a photo or screenshot, tap two corners, and it is laid over the board so you
+  copy the pieces onto it. **No automatic piece recognition**: that needs a trained image model
+  (more megabytes to precache, and unreliable on real photos). Could be added later.
