@@ -561,7 +561,14 @@ export class BoardScreen {
       span.onclick = () => this.goTo(i + 1);
       el.append(span);
     });
-    el.querySelector('.current')?.scrollIntoView({ block: 'nearest' });
+    // Keep the current move visible by scrolling only the move list itself.
+    // scrollIntoView would also scroll the page, which on phones pushes the board up after every move.
+    const cur = el.querySelector<HTMLElement>('.current');
+    if (cur) {
+      const top = cur.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop;
+      if (top < el.scrollTop) el.scrollTop = top;
+      else if (top + cur.offsetHeight > el.scrollTop + el.clientHeight) el.scrollTop = top + cur.offsetHeight - el.clientHeight;
+    }
   }
 
   private renderHeader() {
