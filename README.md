@@ -7,6 +7,8 @@ phases) review them, drill your own mistakes, and spar with human-like bots.
 Everything runs in the browser. There is no server and no account. The network is only used
 to sync games from the Chess.com public API.
 
+**[Try the live demo](https://hvalyn.github.io/ChessExperiment/)**: nothing to install.
+
 ## Features
 - **Board:** play both sides, legal-move highlighting, undo, flip, last-move highlight, move list,
   step through moves (buttons or ← → Home End keys), promotion picker, opening name.
